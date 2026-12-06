@@ -111,6 +111,14 @@ of Ok(_): check(false, "atomic load should fail")
 of Err(_):
   check(not existsEnv("LOAM_T_ATOMIC"), "parse error leaves the process untouched")
 
+# Interpolation errors are atomic too
+let interpBad = writeEnv("interp-bad", "LOAM_T_ATOMIC=${MISSING}\n")
+clearKeys(["LOAM_T_ATOMIC"])
+case loadEnv(@[interpBad])
+of Ok(_): check(false, "interpolation error should fail")
+of Err(_):
+  check(not existsEnv("LOAM_T_ATOMIC"), "interpolation error leaves the process untouched")
+
 # readEnv never mutates; applyEnv fills only missing keys
 clearKeys(["LOAM_T_FILL", "LOAM_T_FILL2"])
 let fill = writeEnv("fill", "LOAM_T_FILL=file\nLOAM_T_FILL2=file2\n")

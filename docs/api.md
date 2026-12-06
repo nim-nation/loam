@@ -19,7 +19,7 @@
 
 | Proc | Qué hace |
 |---|---|
-| `parseEnv(text; base = emptyEnv(); file = "")` | Parsea texto puro, resuelve interpolación contra `base`, devuelve un `Env` con las claves del texto. No toca el proceso. |
+| `parseEnv(text; base = emptyEnv(); file = "")` | Parsea texto puro, resuelve interpolación contra `base`, devuelve un `Env` con las claves del texto. No toca el proceso. El `base` no se mergea al resultado: `validate` sobre ese `Env` no ve las claves de `base`. |
 | `parseEntries(text; file = "")` | Devuelve las entradas crudas; avanzado. |
 | `parseKeys(text; file = "")` | Devuelve solo las claves; lo usa `validate`. |
 | `resolveEntries(entries; base)` | Resuelve interpolación sobre entradas ya parseadas; avanzado. |
