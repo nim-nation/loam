@@ -74,6 +74,7 @@ of Ok(e2):
   eqInt(e2[body], 1024, "default integer")
   eqBool(e2[debug], false, "default boolean")
   eqStr(e2[mode], "dev", "default oneOf")
+  check(not existsEnv("LOAM_S_PORT"), "defaults are not injected into the process")
 of Err(es):
   check(false, "defaults load failed: " & errorText(es))
 

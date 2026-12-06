@@ -20,7 +20,7 @@ falla si una regla documentada no tiene test.
 |---|---|
 | G1 | UTF-8 recomendado; los bytes se preservan. BOM inicial eliminado. Se aceptan LF y CRLF. Un NUL es error. |
 | G13 | Límite de archivo: 1 MiB. Límite de clave: 128 bytes. Pasarse es error. |
-| G16 | `\r\n` se normaliza a `\n`. Un `\r` suelto se conserva como byte. |
+| G16 | `\r\n` se normaliza a `\n`. Un `\r` suelto dentro de un valor se conserva como byte; en los extremos de un valor sin comillas lo recorta G7. |
 | G17 | Valores Unicode permitidos. Claves ASCII. |
 | G18 | El archivo puede no terminar en newline. |
 

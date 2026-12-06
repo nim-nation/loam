@@ -97,5 +97,6 @@ loadEnv(envFiles("development"))
 ```
 
 El modo lo decide la app, explícitamente. `envFiles` no lee `APP_ENV` ni
-`NODE_ENV`. Un archivo ausente no es error; `validate` o el contrato reportan
+`NODE_ENV`. Un modo con `/` o con caracteres fuera de `[A-Za-z0-9_-]` aborta:
+es un error de programa, no una ruta de archivo. Un archivo ausente no es error; `validate` o el contrato reportan
 las claves requeridas que falten.
