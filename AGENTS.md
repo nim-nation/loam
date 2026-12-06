@@ -46,4 +46,4 @@
   `std/envvars` caches per thread.
 - `docs/derive.md` is the next step, priority medium, after schema is stable.
   Do not add a `Config` macro before the runtime contract is settled.
-- Run `NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./ci/check.sh`.
+- Run `./ci/check.sh`.
