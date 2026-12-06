@@ -17,7 +17,7 @@ aplicación decide cuándo y desde qué ruta cargar.
 - **`loam/derive` (futuro, prioridad media):** `loadConfig[Config](env)` como
   azúcar sobre el schema. Ver [docs/derive.md](docs/derive.md).
 
-Estado: **0.2.0** (core + schema). El contrato manual es el camino canónico;
+Estado: **0.2.0** (core + schema + boot). El contrato manual es el camino canónico;
 el macro de `Config` no está implementado.
 
 ## Layout
@@ -207,8 +207,13 @@ Una librería no debe importarlo; el `quit` es decisión del ejecutable. En
 `loam/boot`, `loadOrExit` carga una vez y `valueOrExit` desenvuelve un getter
 del arranque. No los uses por request.
 
-- En `stratus`, los ejemplos usan `examples/common/env.nim`; el kernel no
-  importa `loam`.
+`Env` es un tipo nominal: Nimony resuelve los getters exportados que están
+adjuntos al tipo aunque el módulo no esté importado (ADL, `doc/language.md`,
+"Routines attached to argument types"). No es una fuga y no alcanza a lo no
+exportado; si un helper no debe ser visible, no le pongas `*`.
+
+- En `stratus` y `helm`, los ejemplos usan `loam/boot`; el kernel no importa
+  `loam`.
 - En `helm`, el ejemplo carga `.env` antes de `devKeys()`; `anchor/keys`
   sigue leyendo el proceso con `std/envvars`.
 - Con `loam/schema`, el contrato valida **antes** de aplicar y `env[key]` es

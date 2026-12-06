@@ -9,6 +9,11 @@
   `failEnv` print the safe `EnvError` values and quit. The core never
   imports it and never quits, and a library must not use it. Do not move
   these procs into `loam.nim`.
+- `Env` is a nominal type: Nimony's attached-routine lookup considers loam's
+  exported routines whether or not loam is imported (`doc/language.md`,
+  "Routines attached to argument types"). That is the spec, not a leak;
+  non-exported procs stay hidden. Keep the public surface deliberate, and do
+  not treat a getter call without `import loam` as a compiler bug.
 - The model module is `loam/values`, not `loam/env`, so `import loam` does not
   put the identifier `env` in scope. A module-level `let env = ...` must keep
   compiling; do not rename it back.
