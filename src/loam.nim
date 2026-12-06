@@ -8,11 +8,11 @@
 ## `.env.example` generation on top of this core.
 
 import loam/errors
-import loam/env
+import loam/values
 import loam/parse
 import loam/load
 
 export errors
-export env
+export values
 export parse
 export load

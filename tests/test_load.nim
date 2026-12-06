@@ -23,12 +23,44 @@ proc mustEnv(text: string): Env =
   of Ok(e): result = e
   of Err(es): raiseAssert("parse failed: " & $es[0])
 
+# A module-level variable named env must not collide with a loam module.
+let env = mustEnv("LOAM_T_TOP=top\n")
+case getString(env, "LOAM_T_TOP")
+of Ok(v): eqStr(v, "top", "module-level env variable")
+of Err(e): check(false, "module-level env: " & $e)
+
 let p1 = writeEnv("p1", "LOAM_T_A=first\nLOAM_T_B=base\n")
 let p2 = writeEnv("p2", "LOAM_T_A=second\n")
 let p3 = writeEnv("p3", "LOAM_T_URL=http://${LOAM_T_HOST}:8080\n")
 let bad = writeEnv("bad", "LOAM_T_BAD=1\nLOAM_T_BAD=2\n")
 let atom = writeEnv("atom", "LOAM_T_ATOMIC=one\n")
 
+# A directory is an error, not a missing file
+case readEnv(@["nimcache"])
+of Ok(_): check(false, "directory should fail")
+of Err(es):
+  var found = false
+  var i = 0
+  while i < es.len:
+    if es[i].kind == eeIo: found = true
+    inc i
+  check(found, "directory reports eeIo")
+
+# An empty value is applied as an explicit empty variable
+clearKeys(["LOAM_T_EMPTY"])
+let emptyFile = writeEnv("empty", "LOAM_T_EMPTY=\n")
+case loadEnv(@[emptyFile])
+of Ok(_):
+  check(existsEnv("LOAM_T_EMPTY"), "empty value exists")
+  eqStr(getEnv("LOAM_T_EMPTY"), "", "empty value is empty")
+of Err(es): check(false, "empty value failed: " & $es[0])
+
+# envFiles with a directory prefix
+let layered = envFiles("development", "config")
+eqStr(layered[0], "config/.env", "envFiles dir base")
+eqStr(layered[3], "config/.env.development.local", "envFiles dir mode local")
+
+clearKeys(["LOAM_T_EMPTY"])
 clearKeys(["LOAM_T_A", "LOAM_T_B", "LOAM_T_URL", "LOAM_T_HOST",
            "LOAM_T_ATOMIC", "LOAM_T_FILL", "LOAM_T_FILL2", "LOAM_T_BAD"])
 

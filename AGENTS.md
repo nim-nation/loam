@@ -3,7 +3,7 @@
 - loam is a leaf: `std` only. Never import `vessel`, `stratus`, `siphon`,
   `breeze`, `anchor`, `helm`, `jot`, `pulse`, `sigil`, `glyph`, `aegis` or
   `oath` from `src/`. `ci/check_layering.sh` enforces it.
-- The core (`loam.nim`, errors, env, parse, load) must not import
+- The core (`loam.nim`, errors, values, parse, load) must not import
   `loam/schema`. Schema imports the core, not the other way around.
 - One grammar, documented in `docs/grammar.md` with IDs G1–G20 and I1–I9.
   Every rule has a fixture; `ci/check_grammar.sh` fails if coverage drifts.

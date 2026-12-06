@@ -5,7 +5,7 @@
 ## against a base Env plus the file's own entries. It never prints a value.
 
 import std/[result, strutils]
-import ./[errors, env]
+import ./[errors, values]
 
 const
   LoamMaxBytes* = 1024 * 1024

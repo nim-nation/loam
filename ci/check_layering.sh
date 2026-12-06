@@ -10,7 +10,7 @@ if grep -R -E "import (vessel|stratus|siphon|breeze|anchor|helm|jot|pulse|sigil|
 fi
 
 if grep -E "^[[:space:]]*import .*loam/schema" src/loam.nim src/loam/errors.nim \
-    src/loam/env.nim src/loam/parse.nim src/loam/load.nim >/dev/null 2>&1; then
+    src/loam/values.nim src/loam/parse.nim src/loam/load.nim >/dev/null 2>&1; then
   echo "FAIL: the loam core must not import loam/schema"
   exit 1
 fi

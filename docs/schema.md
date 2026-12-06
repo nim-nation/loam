@@ -121,9 +121,15 @@ DEBUG=false
 APP_ENV=development
 ```
 
-Es determinista. En CI se puede comparar con el `.env.example` commiteado y
-fallar si difiere. Las claves secretas siempre se imprimen vacías, incluso si
-tienen un default.
+Es determinista. Para escribirlo:
+
+```nim
+import std/syncio
+writeFile(".env.example", example(contract))
+```
+
+En CI se puede comparar con el `.env.example` commiteado y fallar si difiere.
+Las claves secretas siempre se imprimen vacías, incluso si tienen un default.
 
 ## Cuándo usar core y cuándo schema
 

@@ -5,7 +5,7 @@
 ## in loam/schema validates before applying, too.
 
 import std/[result, syncio, os, envvars, assertions]
-import ./[errors, env, parse]
+import ./[errors, values, parse]
 
 func validMode(mode: string): bool =
   if mode.len == 0: return false

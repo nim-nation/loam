@@ -9,7 +9,7 @@
 ## keys do not pay for it, and libraries can keep using the core only.
 
 import std/[result, strutils, assertions]
-import ./[errors, env, parse, load]
+import ./[errors, values, parse, load]
 
 type
   SchemaKind* = enum

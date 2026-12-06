@@ -1,4 +1,4 @@
-## loam/env — the effective environment as an immutable value.
+## loam/values — the effective environment as an immutable value.
 ##
 ## `Env` is a snapshot: process entries followed by the values that came from
 ## files. Values are never printed by `$` because `Env` deliberately has no

@@ -17,6 +17,19 @@ aplicación decide cuándo y desde qué ruta cargar.
 Estado: **0.2.0** (core + schema). El contrato manual es el camino canónico;
 el macro de `Config` no está implementado.
 
+## Layout
+
+```text
+src/loam.nim          umbrella: errors + values + parse + load
+src/loam/errors.nim   EnvError, kinds, safe $ (never the value)
+src/loam/values.nim   Env, entries, typed getters, require, origins
+src/loam/parse.nim    grammar G1-G20, interpolation I1-I9, validate
+src/loam/load.nim     processEnv, readEnv, applyEnv, loadEnv, envFiles
+src/loam/schema.nim   opt-in contract, EnvKey[T], CheckedEnv, example
+```
+
+`import loam` does not pull `loam/schema`. The core is std-only; `schema`
+imports the core.
 ## Quick start: core
 
 ```nim
@@ -36,7 +49,9 @@ of Err(errors):
 
 Los getters devuelven `Result`; el default se usa si la clave falta, pero un
 valor presente e inválido sigue siendo error. `require` exige presencia y
-valor no vacío.
+valor no vacío. `.get(default)` es cómodo para un valor opcional; para una
+clave requerida usá `case` o un `valueOrExit` de boot para no esconder un
+valor inválido.
 
 ## Quick start: contrato
 
@@ -163,14 +178,60 @@ NIMONY=$HOME/Scripts/nimony/bin/nimony ./ci/check.sh
 ejemplo. Los tests cubren parser, interpolación, precedencia, carga atómica,
 validación, schema y fugas de valores en errores.
 
-## Ejemplo
+## Cómo integrarlo en una app
+
+Cargá `.env` una sola vez al arrancar, antes de crear el pool de `stratus` o
+de que otro hilo lea entorno. Construí valores planos y pasalos; no leas
+configuración dentro de un handler.
+
+```nim
+import std/[syncio, result]
+import loam
+import stratus
+
+proc loadOrExit(paths: seq[string]): Env =
+  case loadEnv(paths)
+  of Ok(e): result = e
+  of Err(errors):
+    for e in errors: echo "env: ", $e
+    quit 1
+
+proc valueOrExit[T](r: Result[T, EnvError]): T =
+  case r
+  of Ok(v): result = v
+  of Err(e):
+    echo "env: ", $e
+    quit 1
+
+let configEnv = loadOrExit(@["config/.env"])
+let port = configEnv.getPort("PORT", 8080'u16).valueOrExit()
+var cfg = defaultConfig(port)
+run(app, cfg)
+```
+- En `stratus`, los ejemplos usan `examples/common/env.nim`; el kernel no
+  importa `loam`.
+- En `helm`, el ejemplo carga `.env` antes de `devKeys()`; `anchor/keys`
+  sigue leyendo el proceso con `std/envvars`.
+- Con `loam/schema`, el contrato valida **antes** de aplicar y `env[key]` es
+  total después de `Ok`.
+- No cargues `.env` por request, ni desde un worker, ni dentro de un handler.
+- `readEnv` sirve para inspeccionar sin mutar; `loadEnv` es el camino canónico
+  de una app; `parseEnv` es el parser puro para tests.
+
+## Ejemplos
+
+- `examples/core`: core-only, getters tipados y `validateFile` contra
+  `.env.example`.
+- `examples/app`: contrato con `loam/schema`, claves tipadas y defaults.
 
 ```sh
 cd loam
+cp examples/core/.env.example examples/core/.env
+nimony c -r examples/core/main.nim
+
 cp examples/app/.env.example examples/app/.env
 nimony c -r examples/app/main.nim
 ```
-
 ## Relación con el stack
 
 `loam` es una hoja independiente. `stratus` y `helm` la usan solo en sus

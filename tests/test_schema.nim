@@ -195,5 +195,30 @@ of Ok(menv):
   of Ok(v): eqStr(v, "hello $world", "example round-trips a dollar")
   of Err(e): check(false, "example missing message: " & $e)
 of Err(es): check(false, "example does not parse: " & $es[0])
+# Generated examples are deterministic and finish() is a snapshot
+check(example(c) == example(c), "example is deterministic")
+var fb = newSchema()
+let firstKey = fb.text("LOAM_S_FIRST", default = "a")
+let fc = fb.finish()
+discard fb.text("LOAM_S_LATE", default = "b")
+check(not example(fc).contains("LOAM_S_LATE"), "finish freezes the contract")
+
+# nonEmpty text rejects an empty value
+var nb = newSchema()
+let ne = nb.text("LOAM_S_NE", nonEmpty = true)
+let nc = nb.finish()
+let neFile = writeEnv("nonempty", "LOAM_S_NE=\n")
+case loadEnv(neFile, nc)
+of Ok(_): check(false, "nonEmpty should fail")
+of Err(es): check(hasKind(es, eeInvalidValue), "nonEmpty error kind")
+# Process-only keys are ignored by the contract (CI secrets can live there)
+try: putEnv("LOAM_S_PROC_ONLY", "x")
+except: discard
+clearKeys(["LOAM_S_DB", "LOAM_S_PORT", "LOAM_S_BODY", "LOAM_S_DEBUG",
+           "LOAM_S_MODE", "LOAM_S_EXTRA", "LOAM_S_SECRET_NUM", "LOAM_S_HIDDEN"])
+case loadEnv(valid, c)
+of Ok(_): check(true, "process-only key is ignored")
+of Err(es): check(false, "process-only key failed: " & errorText(es))
+try: delEnv("LOAM_S_PROC_ONLY") except: discard
 clearKeys(allKeys)
 finish()
