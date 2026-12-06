@@ -62,6 +62,8 @@
   `putEnv` may leave a partial update; return it with the key.
  is safe. `Env`, `Contract`, `SchemaBuilder`, `CheckedEnv`
   and `ParsedEntry` define a safe `repr`; do not remove it or add field dumps.
+  `std/repr` of a container can bypass the element `repr`; never put these
+  values in a debug container.
 - `readEnv` is I/O without process mutation. `loadEnv` is read + apply.
   `loadEnv(paths, contract)` is read + validate + apply.
 - `Env` is an immutable snapshot. Do not add setters. Getter defaults apply

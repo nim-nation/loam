@@ -35,6 +35,10 @@ mete en mensajes de error. Eso no reemplaza las reglas del proyecto:
   los valores.
 - `Contract`, `SchemaBuilder`, `CheckedEnv` y `ParsedEntry` también tienen
   `repr` seguro; no imprimen defaults ni valores.
+- Límite de `std/repr`: el `repr` de un **contenedor** (`@[env]`, un tuple u
+  objeto que guarde un `Env`) hace un volcado de campos y puede saltarse el
+  `repr` seguro del elemento. No pongas `Env`, `Contract`, `CheckedEnv` ni
+  `ParsedEntry` en contenedores de debug.
 - `EnvError` incluye archivo, línea, clave y un motivo seguro. No incluye el
   valor ni la línea cruda.
 - Un error de sintaxis en una línea con `DATABASE_URL` no puede filtrar la URL.
