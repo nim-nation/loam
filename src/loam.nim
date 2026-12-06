@@ -6,6 +6,9 @@
 ##
 ## `import loam/schema` is opt-in and adds contracts, typed keys and
 ## `.env.example` generation on top of this core.
+##
+## `import loam/boot` is opt-in and adds the process-exit boot policy
+## (`loadOrExit`, `valueOrExit`) for executables. The core never quits.
 
 import loam/errors
 import loam/values

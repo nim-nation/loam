@@ -50,8 +50,8 @@ of Err(errors):
 Los getters devuelven `Result`; el default se usa si la clave falta, pero un
 valor presente e inválido sigue siendo error. `require` exige presencia y
 valor no vacío. `.get(default)` es cómodo para un valor opcional; para una
-clave requerida usá `case` o un `valueOrExit` de boot para no esconder un
-valor inválido.
+clave requerida usá `case`, o `loam/boot` en el arranque de un ejecutable,
+para no esconder un valor inválido.
 
 ## Quick start: contrato
 
@@ -200,8 +200,8 @@ of Err(errors):
 Los getters devuelven `Result`; el default se usa si la clave falta, pero un
 valor presente e inválido sigue siendo error. `require` exige presencia y
 valor no vacío. `.get(default)` es cómodo para un valor opcional; para una
-clave requerida usá `case` o un `valueOrExit` de boot para no esconder un
-valor inválido.
+clave requerida usá `case`, o `loam/boot` en el arranque de un ejecutable,
+para no esconder un valor inválido.
 
 ## Quick start: contrato
 
@@ -338,29 +338,21 @@ de que otro hilo lea entorno. Construí valores planos y pasalos; no leas
 configuración dentro de un handler.
 
 ```nim
-import std/[syncio, result]
-import loam
+import std/syncio
+import loam/boot
 import stratus
-
-proc loadOrExit(paths: seq[string]): Env =
-  case loadEnv(paths)
-  of Ok(e): result = e
-  of Err(errors):
-    for e in errors: echo "env: ", $e
-    quit 1
-
-proc valueOrExit[T](r: Result[T, EnvError]): T =
-  case r
-  of Ok(v): result = v
-  of Err(e):
-    echo "env: ", $e
-    quit 1
 
 let configEnv = loadOrExit(@["config/.env"])
 let port = configEnv.getPort("PORT", 8080'u16).valueOrExit()
 var cfg = defaultConfig(port)
 run(app, cfg)
 ```
+
+`loam/boot` es opt-in: `import loam` sigue devolviendo errores como valores.
+Una librería no debe importarlo; el `quit` es decisión del ejecutable. En
+`loam/boot`, `loadOrExit` carga una vez y `valueOrExit` desenvuelve un getter
+del arranque. No los uses por request.
+
 - En `stratus`, los ejemplos usan `examples/common/env.nim`; el kernel no
   importa `loam`.
 - En `helm`, el ejemplo carga `.env` antes de `devKeys()`; `anchor/keys`

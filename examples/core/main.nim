@@ -3,31 +3,17 @@
 ##   cp examples/core/.env.example examples/core/.env
 ##   nimony c -r examples/core/main.nim
 ##
-## This shows the minimal path when a full contract is overkill.
+## This shows the minimal path when a full contract is overkill. `loam/boot`
+## is the opt-in half that turns a failed load into a process exit.
 
-import std/[syncio, result]
-import loam
-
-proc loadOrExit(paths: seq[string]): Env =
-  case loadEnv(paths)
-  of Ok(e): result = e
-  of Err(errors):
-    for e in errors: echo "env: ", $e
-    quit 1
-
-proc valueOrExit[T](r: Result[T, EnvError]): T =
-  case r
-  of Ok(v): result = v
-  of Err(e):
-    echo "env: ", $e
-    quit 1
+import std/syncio
+import loam/boot
 
 proc main() {.raises.} =
   let env = loadOrExit(@["examples/core/.env"])
   let problems = validateFile(env, "examples/core/.env.example")
   if problems.len > 0:
-    for e in problems: echo "env: ", $e
-    quit 1
+    failEnv(problems)
 
   let name = env.require("CORE_NAME").valueOrExit()
   let port = env.getPort("CORE_PORT", 8080'u16).valueOrExit()
