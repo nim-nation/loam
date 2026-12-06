@@ -30,7 +30,7 @@ falla si una regla documentada no tiene test.
 |---|---|
 | G2 | Líneas vacías y líneas cuyo primer carácter no espacio es `#` se ignoran. |
 | G3 | `export` opcional, seguido de espacio o tab y una clave. `exportFOO=1` es la clave `exportFOO`. |
-| G4 | Clave: `[A-Za-z_][A-Za-z0-9_]*`. Case-sensitive. Sin puntos ni guiones. |
+| G4 | Clave: `[A-Za-z_][A-Za-z0-9_]*`. Case-sensitive. Sin puntos ni guiones. En Windows el SO puede plegar mayúsculas al leer el proceso; dentro de un archivo las claves se comparan exactas. |
 | G5 | `KEY=VALUE`. Espacios y tabs alrededor de `=` se recortan. |
 | G6 | `KEY=` es válido: valor vacío. |
 | G12 | No se acepta `KEY: VALUE`, ni una clave sola, ni `=valor`. |

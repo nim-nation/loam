@@ -163,6 +163,9 @@ while i < problems.len:
 check(missing, "validateFile finds a missing key")
 check(unexpected, "validateFile finds an unexpected key")
 
+let dirExample = validateFile(fileEnv, "nimcache")
+check(dirExample.len == 1 and dirExample[0].kind == eeIo,
+      "validateFile reports a directory")
 let noExample = validateFile(fileEnv, "nimcache/loam-test-no-example.env")
 check(noExample.len == 1 and noExample[0].kind == eeMissingFile,
       "validateFile reports a missing example")

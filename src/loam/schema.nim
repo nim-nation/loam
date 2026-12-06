@@ -74,6 +74,15 @@ func allowedText(spec: SchemaSpec): string =
     result.add spec.allowed[i]
     inc i
 
+func hasControl(s: string): bool =
+  var i = 0
+  while i < s.len:
+    let c = s[i]
+    if c == char(0) or (c < ' ' and c != '\n' and c != '\r' and c != '\t'):
+      return true
+    inc i
+  result = false
+
 proc addKey[T](b: var SchemaBuilder; key: string; kind: SchemaKind;
                required: bool; hasDefault: bool; defaultText: string;
                minInt: int; maxInt: int; allowed: seq[string];

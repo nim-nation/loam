@@ -154,6 +154,7 @@ proc parseQuoted(p: var Parser; key: string; keyLine: int) =
     p.addError(eeSyntax, detail = "trailing characters after quoted value",
                key = key)
     p.skipLine()
+    return
   p.addEntry(key, value, keyLine, quote == '"')
 
 proc parseUnquoted(p: var Parser; key: string; keyLine: int) =

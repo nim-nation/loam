@@ -66,4 +66,13 @@ of Err(es):
   check(es.len > 0, "duplicate with file has errors")
   eqStr(es[0].file, "config.env", "parseEnv file name")
 
+# Integer boundaries, including low(int) on 64-bit
+let lowEnv = mustEnv("A=" & $low(int) & "\n")
+eqInt(getInt(lowEnv, "A").get(0), low(int), "getInt low(int)")
+let highEnv = mustEnv("A=" & $high(int) & "\n")
+eqInt(getInt(highEnv, "A").get(0), high(int), "getInt high(int)")
+let overEnv = mustEnv("A=" & $high(int) & "0\n")
+check(getInt(overEnv, "A").isErr, "getInt positive overflow is err")
+let underEnv = mustEnv("A=-" & $high(int) & "0\n")
+check(getInt(underEnv, "A").isErr, "getInt negative overflow is err")
 finish()

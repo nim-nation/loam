@@ -150,6 +150,8 @@ proc loadEnv*(path = ".env"): Result[Env, seq[EnvError]] =
 proc validateFile*(env: Env; path = ".env.example"): seq[EnvError] =
   ## Read the example file and compare key presence. A missing or unreadable
   ## example is reported as an EnvError in the returned list.
+  if dirExists(path):
+    return @[envError(eeIo, file = path, detail = "path is a directory")]
   if not fileExists(path):
     return @[envError(eeMissingFile, file = path)]
   try:

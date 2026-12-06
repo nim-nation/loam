@@ -59,7 +59,8 @@ func loadedFiles*(env: Env): seq[string] =
   result = env.files
 
 proc addProcessEntry*(env: var Env; key, value: string) =
-  ## Internal-ish. Process entries are added first and are never overwritten.
+  ## Internal-ish. Process entries are added first; a repeated key updates
+  ## the value (the process environment itself has unique keys).
   let i = findEntry(env, key)
   if i >= 0:
     env.entries[i].value = value
@@ -84,6 +85,7 @@ proc addLoadedFile*(env: var Env; file: string) =
 
 func parseIntStrict(s: string; value: var int): bool =
   ## Decimal only: optional sign, digits, no underscores, no hex, no spaces.
+  ## The magnitude is accumulated in uint64 so low(int) is accepted on 64-bit.
   if s.len == 0: return false
   var i = 0
   var negative = false
@@ -93,20 +95,26 @@ func parseIntStrict(s: string; value: var int): bool =
   elif s[0] == '+':
     inc i
   if i >= s.len: return false
-  var acc: int64 = 0
+  var acc: uint64 = 0
   while i < s.len:
     let c = s[i]
     if c < '0' or c > '9': return false
-    let d = int64(ord(c) - ord('0'))
-    if acc > (high(int64) - d) div 10:
+    let d = uint64(ord(c) - ord('0'))
+    if acc > (high(uint64) - d) div 10:
       return false
     acc = acc * 10 + d
     inc i
+  let maxPositive = uint64(high(int))
+  let maxNegative = maxPositive + 1'u64
   if negative:
-    acc = -acc
-  if acc < int64(low(int)) or acc > int64(high(int)):
-    return false
-  value = int(acc)
+    if acc > maxNegative: return false
+    if acc == maxNegative:
+      value = low(int)
+    else:
+      value = -int(acc)
+  else:
+    if acc > maxPositive: return false
+    value = int(acc)
   result = true
 
 proc parseIntValue*(s: string): Result[int, EnvError] =
@@ -216,6 +224,7 @@ proc require*(env: Env; key: string): Result[string, EnvError] =
       eeInvalidValue, key = key, detail = "empty value is not allowed"))
   else:
     result = ok[string, EnvError](env.entries[i].value)
+
 func originOf*(env: Env; key: string): tuple[file: string; line: int] =
   ## Where a key came from. Process entries answer ("", 0).
   let i = findEntry(env, key)
@@ -223,6 +232,7 @@ func originOf*(env: Env; key: string): tuple[file: string; line: int] =
     result = (file: env.entries[i].file, line: env.entries[i].line)
   else:
     result = (file: "", line: 0)
+
 proc recordFileKey*(env: var Env; key: string) =
   ## Internal-ish. Keeps validation aware of a file key that the process
   ## value overrides, without changing the effective value.
