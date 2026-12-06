@@ -19,6 +19,7 @@
 
 | Proc | Qué hace |
 |---|---|
+| `emptyEnv()` | Un `Env` vacío; se usa como base en `parseEnv`. |
 | `parseEnv(text; base = emptyEnv(); file = "")` | Parsea texto puro, resuelve interpolación contra `base`, devuelve un `Env` con las claves del texto. No toca el proceso. El `base` no se mergea al resultado: `validate` sobre ese `Env` no ve las claves de `base`. |
 | `parseEntries(text; file = "")` | Devuelve las entradas crudas; avanzado. |
 | `parseKeys(text; file = "")` | Devuelve solo las claves; lo usa `validate`. |
@@ -77,8 +78,10 @@ en el archivo y no parsea, el getter devuelve `Err`.
 ## Avanzado / interno
 
 `ParsedEntry`, `parseEntries`, `resolveEntries`, `parseKeys`, `originOf`,
-`addProcessEntry`, `addFileEntry`, `addLoadedFile` y `recordFileKey` están
-exportados para tests y para el schema. Una app normal no los necesita.
+`parseIntValue`, `parseBoolValue`, `parsePortValue`, `validKey`,
+`LoamMaxBytes`, `LoamMaxKey`, `addProcessEntry`, `addFileEntry`,
+`addLoadedFile` y `recordFileKey` están exportados para tests y para el
+schema. Una app normal no los necesita.
 
 ## Errores
 

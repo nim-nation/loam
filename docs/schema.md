@@ -34,6 +34,7 @@ programa, no de configuración.
 ## Boot
 
 ```nim
+import std/syncio
 import loam
 import loam/schema
 import config/env

@@ -68,6 +68,7 @@ let contract = builder.finish()
 
 ```nim
 # main.nim
+import std/syncio
 import loam
 import loam/schema
 import config/env
