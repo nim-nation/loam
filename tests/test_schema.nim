@@ -1,4 +1,4 @@
-import std/[syncio, result, assertions, envvars, strutils]
+import std/[syncio, result, assertions, envvars, strutils, repr]
 import loam
 import loam/schema
 import ./harness
@@ -62,6 +62,7 @@ of Ok(e):
   eqBool(e[debug], true, "schema boolean")
   eqStr(e[mode], "test", "schema oneOf")
   eqStr(getEnv("LOAM_S_PORT"), "9090", "loadEnv applies values")
+  check(not repr(e).contains("secretvalue"), "CheckedEnv repr hides values")
 of Err(es):
   check(false, "valid schema load failed: " & errorText(es))
 
@@ -181,6 +182,8 @@ var hb = newSchema()
 let hidden = hb.text("LOAM_S_HIDDEN", default = "TOP_SECRET_123", secret = true)
 let hc = hb.finish()
 check(not example(hc).contains("TOP_SECRET_123"), "secret default hidden in example")
+check(not repr(hc).contains("TOP_SECRET_123"), "contract repr hides defaults")
+check(not repr(hb).contains("TOP_SECRET_123"), "builder repr hides defaults")
 
 
 # Example quoting round-trips a default with spaces and a dollar

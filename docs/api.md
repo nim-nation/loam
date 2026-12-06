@@ -6,14 +6,22 @@
 
 | Tipo | Qué es |
 |---|---|
-| `Env` | Vista inmutable del entorno efectivo. Sin `$`: no se puede imprimir por accidente. |
+| `Env` | Vista inmutable del entorno efectivo. Sin `# API
+
+`import loam` trae el core. `import loam/schema` es opt-in.
+
+## Tipos
+
+| Tipo | Qué es |
+|---|---|
+; `repr` seguro (solo cuenta claves). |
 | `EnvError` | `kind`, `file`, `line`, `key`, `detail`. Nunca contiene el valor. |
 | `EnvErrorKind` | `eeIo`, `eeMissingFile`, `eeSyntax`, `eeLimit`, `eeDuplicateKey`, `eeInvalidKey`, `eeMissingVar`, `eeCycle`, `eeMissingKey`, `eeUnexpectedKey`, `eeInvalidValue`. |
 | `ParsedEntry` | Entrada cruda del parser. Avanzado; no la usa una app normal. |
 | `SchemaBuilder` | Constructor mutable de un `loam/schema` contract. |
 | `Contract` | Contrato congelado por `finish()`. |
-| `EnvKey[T]` | Clave tipada devuelta por los builders del schema. |
-| `CheckedEnv` | Env validado; `env[key]` es total. Solo lo construye `loadEnv(paths, contract)`. |
+| `EnvKey[T]` | Clave tipada devuelta por los builders del schema. `repr` solo muestra el nombre. |
+| `CheckedEnv` | Env validado; `env[key]` es total. Solo lo construye `loadEnv(paths, contract)`. `repr` seguro. |
 
 ## Core: texto y archivos
 

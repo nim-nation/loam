@@ -14,8 +14,27 @@ mete en mensajes de error. Eso no reemplaza las reglas del proyecto:
 
 ## Qué hace loam
 
-- `Env` **no tiene `$`**. `echo env` no compila; para depurar se imprime
-  `keys(env)`, nunca los valores.
+- `Env` **no tiene `# Seguridad
+
+Un `.env` contiene secretos. Loam no los imprime, no los registra y no los
+mete en mensajes de error. Eso no reemplaza las reglas del proyecto:
+
+## Reglas del proyecto
+
+- `.env` va en `.gitignore`; `.env.example` se versiona sin secretos.
+- `chmod 600 .env` en la máquina de desarrollo.
+- Los secretos de producción viven en el gestor de secretos o en el entorno
+  del servicio, no en un archivo versionado.
+- No se commitea `.env.local`, `.env.<modo>` ni `.env.<modo>.local` si tienen
+  valores reales.
+
+## Qué hace loam
+
+**. `echo env` no compila; `repr(env)` muestra solo la
+  cantidad de claves. Para depurar las claves se imprime `keys(env)`, nunca
+  los valores.
+- `Contract`, `SchemaBuilder`, `CheckedEnv` y `ParsedEntry` también tienen
+  `repr` seguro; no imprimen defaults ni valores.
 - `EnvError` incluye archivo, línea, clave y un motivo seguro. No incluye el
   valor ni la línea cruda.
 - Un error de sintaxis en una línea con `DATABASE_URL` no puede filtrar la URL.

@@ -454,3 +454,7 @@ proc validate*(env: Env; exampleText: string; exampleFile = ".env.example"): seq
       inc i
   of Err(e):
     result = e
+
+func repr*(entry: ParsedEntry): string =
+  ## Safe debug representation for the advanced parser type.
+  result = "ParsedEntry(" & entry.key & ")"

@@ -425,3 +425,15 @@ proc example*(contract: Contract): string =
     result.add exampleValue(spec)
     result.add "\n"
     inc i
+
+func repr*(builder: SchemaBuilder): string =
+  result = "SchemaBuilder(" & $builder.specs.len & " keys)"
+
+func repr*(contract: Contract): string =
+  result = "Contract(" & $contract.specs.len & " keys)"
+
+func repr*[T](key: EnvKey[T]): string =
+  result = "EnvKey(" & key.name & ")"
+
+func repr*(checked: CheckedEnv): string =
+  result = "CheckedEnv(" & $checked.env.len & " keys)"

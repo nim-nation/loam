@@ -238,3 +238,8 @@ proc recordFileKey*(env: var Env; key: string) =
   ## value overrides, without changing the effective value.
   if not hasString(env.fileKeys, key):
     env.fileKeys.add key
+
+func repr*(env: Env): string =
+  ## Safe debug representation: never the values. `echo env` still does not
+  ## compile; `repr(env)` is the one debug form that is allowed.
+  result = "Env(" & $env.entries.len & " keys)"
