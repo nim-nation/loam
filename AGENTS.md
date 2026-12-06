@@ -5,6 +5,11 @@
   `oath` from `src/`. `ci/check_layering.sh` enforces it.
 - The core (`loam.nim`, errors, values, parse, load) must not import
   `loam/schema`. Schema imports the core, not the other way around.
+- The model module is `loam/values`, not `loam/env`, so `import loam` does not
+  put the identifier `env` in scope. A module-level `let env = ...` must keep
+  compiling; do not rename it back.
+- Keep `examples/core` (core-only) and `examples/app` (contract) compiling and
+  in sync with the README how-to.
 - One grammar, documented in `docs/grammar.md` with IDs G1–G20 and I1–I9.
   Every rule has a fixture; `ci/check_grammar.sh` fails if coverage drifts.
   Never add YAML `KEY: VALUE`, bare `$VAR`, `$(cmd)`, or a compatibility mode.
