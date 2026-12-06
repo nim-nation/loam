@@ -159,6 +159,7 @@ Ver [docs/security.md](docs/security.md).
 
 ## Documentación
 
+- [API](docs/api.md): tipos, procs, getters y schema.
 - [Gramática](docs/grammar.md): reglas G1–G20 e I1–I9, válidos y anti-ejemplos.
 - [Precedencia y carga](docs/precedence.md): matriz, atomicidad, hilos.
 - [Seguridad](docs/security.md): secretos, errores, límites.
