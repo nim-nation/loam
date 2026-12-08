@@ -1,5 +1,5 @@
 version       = "0.2.0"
-author        = "loam"
+author        = "nim-nation"
 description   = "Explicit .env loading and typed environment access for Nimony"
 license       = "MIT"
 srcDir        = "src"
